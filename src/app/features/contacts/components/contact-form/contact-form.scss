@@ -1,0 +1,37 @@
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
+
+.form {
+  @include m.card;
+  max-width: 600px;
+
+  &__group {
+    margin-bottom: v.$space-5;
+  }
+
+  &__label {
+    display: block;
+    font-size: v.$font-size-sm;
+    font-weight: v.$font-weight-medium;
+    color: v.$gray-700;
+    margin-bottom: v.$space-1;
+  }
+
+  &__input {
+    @include m.form-control;
+  }
+
+  &__textarea {
+    min-height: 100px;
+  }
+
+  &__actions {
+    padding-top: v.$space-4;
+  }
+}
+
+.btn {
+  &--primary {
+    @include m.button-primary;
+  }
+}

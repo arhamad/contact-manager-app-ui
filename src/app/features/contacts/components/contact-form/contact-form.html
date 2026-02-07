@@ -1,0 +1,79 @@
+<form class="form" [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+  <div class="form__group">
+    <label class="form__label" for="firstName">First Name *</label>
+    <input
+      class="form__input"
+      id="firstName"
+      formControlName="firstName"
+      placeholder="Enter first name"
+    />
+    <app-validation-message
+      [control]="contactForm.controls['firstName']"
+      label="First name"
+    />
+  </div>
+
+  <div class="form__group">
+    <label class="form__label" for="lastName">Last Name *</label>
+    <input
+      class="form__input"
+      id="lastName"
+      formControlName="lastName"
+      placeholder="Enter last name"
+    />
+    <app-validation-message
+      [control]="contactForm.controls['lastName']"
+      label="Last name"
+    />
+  </div>
+
+  <div class="form__group">
+    <label class="form__label" for="email">Email *</label>
+    <input
+      class="form__input"
+      id="email"
+      type="email"
+      formControlName="email"
+      placeholder="Enter email address"
+    />
+    <app-validation-message
+      [control]="contactForm.controls['email']"
+      label="Email"
+    />
+  </div>
+
+  <div class="form__group">
+    <label class="form__label" for="phone">Phone</label>
+    <input
+      class="form__input"
+      id="phone"
+      formControlName="phone"
+      placeholder="Enter phone number"
+    />
+    <app-validation-message
+      [control]="contactForm.controls['phone']"
+      label="Phone"
+    />
+  </div>
+
+  <div class="form__group">
+    <label class="form__label" for="notes">Notes</label>
+    <textarea
+      class="form__input form__textarea"
+      id="notes"
+      formControlName="notes"
+      placeholder="Add notes..."
+      rows="4"
+    ></textarea>
+    <app-validation-message
+      [control]="contactForm.controls['notes']"
+      label="Notes"
+    />
+  </div>
+
+  <div class="form__actions">
+    <button type="submit" class="btn btn--primary">
+      {{ initialData() ? 'Update Contact' : 'Add Contact' }}
+    </button>
+  </div>
+</form>

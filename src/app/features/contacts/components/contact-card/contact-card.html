@@ -1,0 +1,25 @@
+<div class="card">
+  <div class="card__header">
+    <a [routerLink]="['/contacts', contact().id]" class="card__name">
+      {{ contact().firstName }} {{ contact().lastName }}
+    </a>
+  </div>
+
+  <div class="card__body">
+    <p class="card__field">
+      <span class="card__label">Email:</span>
+      <span class="card__value">{{ contact().email }}</span>
+    </p>
+    <p class="card__field">
+      <span class="card__label">Phone:</span>
+      <span class="card__value">{{ contact().phone }}</span>
+    </p>
+  </div>
+
+  @if (isAdmin()) {
+    <div class="card__actions">
+      <a [routerLink]="['/contacts', contact().id, 'edit']" class="btn btn--outline">Edit</a>
+      <button class="btn btn--danger" (click)="onDelete()">Delete</button>
+    </div>
+  }
+</div>

@@ -1,0 +1,44 @@
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(v.$black, 0.5);
+  @include m.flex-center;
+  z-index: 1000;
+}
+
+.dialog-panel {
+  background-color: v.$white;
+  border-radius: v.$radius-lg;
+  box-shadow: v.$shadow-xl;
+  padding: v.$space-6;
+  width: 90%;
+  max-width: 440px;
+}
+
+.dialog-title {
+  margin-bottom: v.$space-3;
+}
+
+.dialog-message {
+  color: v.$gray-600;
+  margin-bottom: v.$space-6;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: v.$space-3;
+}
+
+.btn {
+  &--outline {
+    @include m.button-outline;
+  }
+
+  &--danger {
+    @include m.button-danger;
+  }
+}

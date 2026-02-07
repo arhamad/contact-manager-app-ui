@@ -1,0 +1,87 @@
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
+
+.login {
+  @include m.flex-center;
+  min-height: calc(100vh - #{v.$header-height} - #{v.$footer-height});
+  padding: v.$space-6;
+
+  &__card {
+    @include m.card;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: v.$space-6;
+  }
+
+  &__title {
+    font-size: v.$font-size-2xl;
+    font-weight: v.$font-weight-bold;
+    color: v.$gray-900;
+    margin-bottom: v.$space-2;
+  }
+
+  &__subtitle {
+    color: v.$gray-500;
+    font-size: v.$font-size-sm;
+  }
+
+  &__error {
+    background-color: rgba(v.$danger, 0.1);
+    color: v.$danger-dark;
+    padding: v.$space-3 v.$space-4;
+    border-radius: v.$radius-md;
+    font-size: v.$font-size-sm;
+    margin-bottom: v.$space-4;
+  }
+
+  &__form {
+    @include m.flex-column;
+    gap: v.$space-4;
+  }
+
+  &__submit {
+    @include m.button-primary;
+    width: 100%;
+    padding: v.$space-3 v.$space-4;
+    font-size: v.$font-size-base;
+    margin-top: v.$space-2;
+  }
+
+  &__hint {
+    margin-top: v.$space-6;
+    padding: v.$space-4;
+    background-color: v.$gray-50;
+    border-radius: v.$radius-md;
+    font-size: v.$font-size-sm;
+    color: v.$gray-600;
+
+    &-title {
+      font-weight: v.$font-weight-semibold;
+      color: v.$gray-700;
+      margin-bottom: v.$space-2;
+    }
+
+    p {
+      margin-bottom: v.$space-1;
+    }
+  }
+}
+
+.form-group {
+  @include m.flex-column;
+  gap: v.$space-1;
+}
+
+.form-label {
+  font-size: v.$font-size-sm;
+  font-weight: v.$font-weight-medium;
+  color: v.$gray-700;
+}
+
+.form-control {
+  @include m.form-control;
+}

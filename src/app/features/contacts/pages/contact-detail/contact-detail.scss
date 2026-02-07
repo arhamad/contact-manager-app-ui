@@ -1,0 +1,89 @@
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
+
+.detail {
+  &__back {
+    display: inline-block;
+    color: v.$gray-500;
+    margin-bottom: v.$space-6;
+
+    &:hover {
+      color: v.$primary;
+    }
+  }
+
+  &__card {
+    @include m.card;
+  }
+
+  &__header {
+    @include m.flex-between;
+    margin-bottom: v.$space-6;
+    padding-bottom: v.$space-4;
+    border-bottom: 1px solid v.$gray-200;
+
+    @include m.respond-to(sm) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: v.$space-4;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: v.$space-2;
+  }
+
+  &__fields {
+    @include m.flex-column;
+    gap: v.$space-4;
+  }
+
+  &__field {
+    display: flex;
+    gap: v.$space-4;
+
+    @include m.respond-to(sm) {
+      flex-direction: column;
+      gap: v.$space-1;
+    }
+  }
+
+  &__label {
+    color: v.$gray-500;
+    font-weight: v.$font-weight-medium;
+    min-width: 80px;
+    font-size: v.$font-size-sm;
+  }
+
+  &__value {
+    color: v.$gray-900;
+  }
+}
+
+.not-found {
+  @include m.flex-center;
+  @include m.flex-column;
+  gap: v.$space-4;
+  padding: v.$space-16;
+  text-align: center;
+  color: v.$gray-500;
+
+  h2 {
+    color: v.$gray-700;
+  }
+}
+
+.btn {
+  &--outline {
+    @include m.button-outline;
+  }
+
+  &--danger {
+    @include m.button-danger;
+  }
+
+  &--primary {
+    @include m.button-primary;
+  }
+}

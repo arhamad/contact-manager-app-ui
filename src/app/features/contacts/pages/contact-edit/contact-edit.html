@@ -1,0 +1,11 @@
+@if (contact(); as c) {
+  <div class="page">
+    <h1>Edit Contact</h1>
+    <app-contact-form
+      [initialData]="c"
+      (formSubmitted)="onFormSubmitted($event)"
+    />
+  </div>
+} @else {
+  <div class="loading">Loading...</div>
+}

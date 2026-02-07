@@ -1,0 +1,7 @@
+@use 'styles/variables' as v;
+
+.page {
+  h1 {
+    margin-bottom: v.$space-6;
+  }
+}

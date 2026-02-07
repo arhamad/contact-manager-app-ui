@@ -1,0 +1,102 @@
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: v.$primary;
+  box-shadow: v.$shadow-md;
+
+  &__container {
+    @include m.flex-between;
+    max-width: v.$container-max-width;
+    margin: 0 auto;
+    padding: 0 v.$container-padding;
+    height: v.$header-height;
+  }
+
+  &__logo {
+    font-size: v.$font-size-xl;
+    font-weight: v.$font-weight-bold;
+    color: v.$white;
+
+    &:hover {
+      color: v.$white;
+      opacity: 0.9;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: v.$space-4;
+  }
+
+  &__link {
+    color: rgba(v.$white, 0.85);
+    font-weight: v.$font-weight-medium;
+    padding: v.$space-2 v.$space-3;
+    border-radius: v.$radius-md;
+    transition: all v.$transition-fast;
+
+    &:hover {
+      color: v.$white;
+      background-color: rgba(v.$white, 0.1);
+    }
+
+    &.active {
+      color: v.$white;
+      background-color: rgba(v.$white, 0.2);
+    }
+
+    &--add {
+      @include m.button-base;
+      background-color: rgba(v.$white, 0.15);
+      color: v.$white;
+      font-weight: v.$font-weight-semibold;
+
+      &:hover:not(:disabled) {
+        background-color: rgba(v.$white, 0.25);
+      }
+    }
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: v.$space-3;
+  }
+
+  &__user-name {
+    color: v.$white;
+    font-size: v.$font-size-sm;
+    font-weight: v.$font-weight-medium;
+  }
+
+  &__role-badge {
+    font-size: v.$font-size-xs;
+    font-weight: v.$font-weight-semibold;
+    padding: v.$space-1 v.$space-2;
+    border-radius: v.$radius-full;
+    background-color: rgba(v.$white, 0.2);
+    color: v.$white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    &--admin {
+      background-color: v.$success;
+    }
+  }
+
+  &__logout {
+    @include m.button-base;
+    background-color: rgba(v.$white, 0.15);
+    color: v.$white;
+    font-size: v.$font-size-sm;
+
+    &:hover:not(:disabled) {
+      background-color: rgba(v.$white, 0.25);
+    }
+  }
+}

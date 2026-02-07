@@ -1,0 +1,39 @@
+<header class="header">
+  <div class="header__container">
+    <a routerLink="/" class="header__logo">Contact Manager</a>
+
+    @if (isLoggedIn()) {
+      <nav class="header__nav">
+        <a
+          routerLink="/contacts"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="header__link"
+        >
+          Contacts
+        </a>
+        @if (isAdmin()) {
+          <a
+            routerLink="/contacts/new"
+            routerLinkActive="active"
+            class="header__link header__link--add"
+          >
+            + Add Contact
+          </a>
+        }
+      </nav>
+
+      <div class="header__user">
+        <span class="header__user-name">{{ displayName() }}</span>
+        <span class="header__role-badge" [class.header__role-badge--admin]="isAdmin()">
+          {{ currentUser()?.role }}
+        </span>
+        <button class="header__logout" (click)="logout()">Logout</button>
+      </div>
+    } @else {
+      <nav class="header__nav">
+        <a routerLink="/login" routerLinkActive="active" class="header__link">Login</a>
+      </nav>
+    }
+  </div>
+</header>

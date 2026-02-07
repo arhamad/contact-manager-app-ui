@@ -1,0 +1,14 @@
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
+
+.page {
+  h1 {
+    margin-bottom: v.$space-6;
+  }
+}
+
+.loading {
+  @include m.flex-center;
+  padding: v.$space-16;
+  color: v.$gray-500;
+}

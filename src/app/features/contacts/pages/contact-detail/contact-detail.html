@@ -1,0 +1,61 @@
+@if (loading()) {
+  <div class="loading">Loading contact...</div>
+} @else if (contact(); as c) {
+  <div class="detail">
+    <a routerLink="/contacts" class="detail__back">&larr; Back to Contacts</a>
+
+    <div class="detail__card">
+      <div class="detail__header">
+        <h1>{{ c.firstName }} {{ c.lastName }}</h1>
+        @if (isAdmin()) {
+          <div class="detail__actions">
+            <a [routerLink]="['/contacts', c.id, 'edit']" class="btn btn--outline">Edit</a>
+            <button class="btn btn--danger" (click)="onDeleteClick()">Delete</button>
+          </div>
+        }
+      </div>
+
+      <div class="detail__fields">
+        <div class="detail__field">
+          <span class="detail__label">Email</span>
+          <span class="detail__value">{{ c.email }}</span>
+        </div>
+        <div class="detail__field">
+          <span class="detail__label">Phone</span>
+          <span class="detail__value">{{ c.phone }}</span>
+        </div>
+        @if (c.notes) {
+          <div class="detail__field">
+            <span class="detail__label">Notes</span>
+            <span class="detail__value">{{ c.notes }}</span>
+          </div>
+        }
+        <div class="detail__field">
+          <span class="detail__label">Created</span>
+          <span class="detail__value">{{ c.createdAt | date:'medium' }}</span>
+        </div>
+        <div class="detail__field">
+          <span class="detail__label">Updated</span>
+          <span class="detail__value">{{ c.updatedAt | date:'medium' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if (showDeleteDialog()) {
+    <app-confirm-dialog
+      title="Delete Contact"
+      [message]="'Are you sure you want to delete ' + c.firstName + ' ' + c.lastName + '?'"
+      confirmLabel="Delete"
+      cancelLabel="Cancel"
+      (confirmed)="onDeleteConfirmed()"
+      (cancelled)="onDeleteCancelled()"
+    />
+  }
+} @else {
+  <div class="not-found">
+    <h2>Contact not found</h2>
+    <p>The contact you're looking for doesn't exist.</p>
+    <a routerLink="/contacts" class="btn btn--primary">Back to Contacts</a>
+  </div>
+}

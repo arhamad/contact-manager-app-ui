@@ -1,0 +1,63 @@
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
+
+.list-header {
+  @include m.flex-between;
+  margin-bottom: v.$space-6;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: v.$space-6;
+}
+
+.loading {
+  @include m.flex-center;
+  padding: v.$space-16;
+  color: v.$gray-500;
+  font-size: v.$font-size-lg;
+}
+
+.empty-state {
+  @include m.flex-center;
+  @include m.flex-column;
+  gap: v.$space-4;
+  padding: v.$space-16;
+  text-align: center;
+  color: v.$gray-500;
+
+  h2 {
+    color: v.$gray-700;
+  }
+
+  p {
+    color: v.$gray-500;
+    margin-bottom: v.$space-2;
+  }
+}
+
+.notification {
+  padding: v.$space-3 v.$space-4;
+  border-radius: v.$radius-md;
+  margin-bottom: v.$space-4;
+  font-weight: v.$font-weight-medium;
+
+  &--success {
+    background-color: rgba(v.$success, 0.1);
+    color: v.$success-dark;
+    border: 1px solid rgba(v.$success, 0.3);
+  }
+
+  &--error {
+    background-color: rgba(v.$danger, 0.1);
+    color: v.$danger-dark;
+    border: 1px solid rgba(v.$danger, 0.3);
+  }
+}
+
+.btn {
+  &--primary {
+    @include m.button-primary;
+  }
+}

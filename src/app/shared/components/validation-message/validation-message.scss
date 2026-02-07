@@ -1,0 +1,8 @@
+@use 'styles/variables' as v;
+
+.validation-error {
+  display: block;
+  color: v.$danger;
+  font-size: v.$font-size-xs;
+  margin-top: v.$space-1;
+}

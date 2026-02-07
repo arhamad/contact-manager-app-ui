@@ -1,0 +1,78 @@
+@use 'variables' as v;
+
+// === Box-sizing Reset ===
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+// === Body Defaults ===
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: v.$font-family;
+  font-size: v.$font-size-base;
+  line-height: v.$line-height-normal;
+  color: v.$gray-900;
+  background-color: v.$gray-50;
+}
+
+// === Headings ===
+h1, h2, h3, h4, h5, h6 {
+  font-weight: v.$font-weight-semibold;
+  line-height: v.$line-height-tight;
+  color: v.$gray-900;
+}
+
+h1 { font-size: v.$font-size-3xl; }
+h2 { font-size: v.$font-size-2xl; }
+h3 { font-size: v.$font-size-xl; }
+h4 { font-size: v.$font-size-lg; }
+
+// === Links ===
+a {
+  color: v.$primary;
+  text-decoration: none;
+  transition: color v.$transition-fast;
+
+  &:hover {
+    color: v.$primary-dark;
+  }
+}
+
+// === Form Element Normalization ===
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+// === Lists ===
+ul, ol {
+  list-style: none;
+}
+
+// === Images ===
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}

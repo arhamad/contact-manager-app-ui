@@ -1,0 +1,136 @@
+@use 'variables' as v;
+
+// === Flexbox Helpers ===
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// === Responsive ===
+@mixin respond-to($bp) {
+  @if $bp == sm {
+    @media (max-width: v.$bp-sm) { @content; }
+  } @else if $bp == md {
+    @media (max-width: v.$bp-md) { @content; }
+  } @else if $bp == lg {
+    @media (max-width: v.$bp-lg) { @content; }
+  } @else if $bp == xl {
+    @media (max-width: v.$bp-xl) { @content; }
+  }
+}
+
+// === Button Mixins ===
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: v.$space-2;
+  padding: v.$space-2 v.$space-4;
+  border: none;
+  border-radius: v.$radius-md;
+  font-family: v.$font-family;
+  font-size: v.$font-size-sm;
+  font-weight: v.$font-weight-medium;
+  line-height: v.$line-height-normal;
+  cursor: pointer;
+  transition: background-color v.$transition-fast, box-shadow v.$transition-fast;
+  text-decoration: none;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background-color: v.$primary;
+  color: v.$white;
+
+  &:hover:not(:disabled) {
+    background-color: v.$primary-dark;
+  }
+}
+
+@mixin button-danger {
+  @include button-base;
+  background-color: v.$danger;
+  color: v.$white;
+
+  &:hover:not(:disabled) {
+    background-color: v.$danger-dark;
+  }
+}
+
+@mixin button-outline {
+  @include button-base;
+  background-color: transparent;
+  color: v.$gray-700;
+  border: 1px solid v.$gray-300;
+
+  &:hover:not(:disabled) {
+    background-color: v.$gray-50;
+    border-color: v.$gray-400;
+  }
+}
+
+// === Card ===
+@mixin card {
+  background-color: v.$white;
+  border: 1px solid v.$gray-200;
+  border-radius: v.$radius-lg;
+  box-shadow: v.$shadow-sm;
+  padding: v.$space-6;
+}
+
+// === Form Control ===
+@mixin form-control {
+  display: block;
+  width: 100%;
+  padding: v.$space-2 v.$space-3;
+  border: 1px solid v.$gray-300;
+  border-radius: v.$radius-md;
+  font-family: v.$font-family;
+  font-size: v.$font-size-base;
+  line-height: v.$line-height-normal;
+  color: v.$gray-900;
+  background-color: v.$white;
+  transition: border-color v.$transition-fast, box-shadow v.$transition-fast;
+
+  &::placeholder {
+    color: v.$gray-400;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: v.$primary;
+    box-shadow: 0 0 0 3px rgba(v.$primary, 0.1);
+  }
+
+  &.ng-invalid.ng-touched {
+    border-color: v.$danger;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba(v.$danger, 0.1);
+    }
+  }
+}
+
+// === Truncate ===
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
