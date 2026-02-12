@@ -8,6 +8,11 @@ export const routes: Routes = [
       import('./features/auth/auth.routes').then((m) => m.authRoutes),
   },
   {
+    path: 'register',
+    loadComponent: () =>
+      import('./features/auth/pages/register/register').then((m) => m.Register),
+  },
+  {
     path: 'contacts',
     loadChildren: () =>
       import('./features/contacts/contacts.routes').then((m) => m.contactsRoutes),

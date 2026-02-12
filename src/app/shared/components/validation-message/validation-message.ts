@@ -29,6 +29,9 @@ export class ValidationMessage {
       const max = ctrl.errors['maxlength'].requiredLength;
       return `${this.label()} must be no more than ${max} characters.`;
     }
+    if (ctrl.errors['passwordMismatch']) {
+      return 'Passwords do not match.';
+    }
 
     return null;
   }

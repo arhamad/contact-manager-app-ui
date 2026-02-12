@@ -1,15 +1,17 @@
 import {Component, signal} from '@angular/core';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {AuthStateService} from '@state/auth-state.service';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {ValidationMessage} from '@shared/components/validation-message/validation-message';
+import {LoginRequest} from '@features/auth/models/login-request.model';
 
 @Component({
   selector: 'app-login',
   imports: [
     FormsModule,
     ReactiveFormsModule,
-    ValidationMessage
+    ValidationMessage,
+    RouterLink
   ],
   templateUrl: './login.html',
   styleUrl: './login.scss',
@@ -40,8 +42,8 @@ export class Login {
     this.errorMessage.set(null);
     this.loading.set(true);
 
-    const { email, password } = this.loginForm.value;
-    this.authState.login(email, password).subscribe({
+    const request: LoginRequest = this.loginForm.value;
+    this.authState.login(request).subscribe({
       next: () => {
         this.loading.set(false);
         const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/contacts';

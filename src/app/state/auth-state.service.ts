@@ -4,6 +4,8 @@ import { tap } from 'rxjs/operators';
 import { User } from '@features/auth/models/user.model';
 import { Role } from '@features/auth/models/role.model';
 import { AuthApiService } from '@core/api/auth-api.service';
+import { LoginRequest } from '@features/auth/models/login-request.model';
+import { RegisterRequest } from '@features/auth/models/register-request.model';
 
 @Injectable({ providedIn: 'root' })
 export class AuthStateService {
@@ -19,8 +21,14 @@ export class AuthStateService {
     return user ? `${user.firstName} ${user.lastName}` : '';
   });
 
-  login(email: string, password: string): Observable<User> {
-    return this.api.login(email, password).pipe(
+  login(request: LoginRequest): Observable<User> {
+    return this.api.login(request).pipe(
+      tap((user) => this.currentUserSignal.set(user))
+    );
+  }
+
+  register(request: RegisterRequest): Observable<User> {
+    return this.api.register(request).pipe(
       tap((user) => this.currentUserSignal.set(user))
     );
   }
