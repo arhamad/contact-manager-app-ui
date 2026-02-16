@@ -18,6 +18,8 @@ export class ContactEdit implements OnInit, HasUnsavedChanges {
   @ViewChild(ContactForm) formComponent!: ContactForm;
 
   contact = signal<Contact | undefined>(undefined);
+  notification = signal<{ message: string; type: 'error' } | null>(null);
+  saving = signal(false);
 
   constructor(
     private route: ActivatedRoute,
@@ -45,9 +47,16 @@ export class ContactEdit implements OnInit, HasUnsavedChanges {
     const c = this.contact();
     if (!c) return;
 
-    this.contactState.updateContact(c.id, data).subscribe(() => {
-      this.formComponent.markAsPristine();
-      this.router.navigate(['/contacts', c.id]);
+    this.saving.set(true);
+    this.contactState.updateContact(c.id, data).subscribe({
+      next: () => {
+        this.formComponent.markAsPristine();
+        this.router.navigate(['/contacts', c.id]);
+      },
+      error: (err) => {
+        this.saving.set(false);
+        this.notification.set({ message: err.message, type: 'error' });
+      },
     });
   }
 }

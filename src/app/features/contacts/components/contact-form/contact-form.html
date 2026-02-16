@@ -72,8 +72,12 @@
   </div>
 
   <div class="form__actions">
-    <button type="submit" class="btn btn--primary">
-      {{ initialData() ? 'Update Contact' : 'Add Contact' }}
+    <button type="submit" class="btn btn--primary" [disabled]="loading()">
+      @if (loading()) {
+        Saving...
+      } @else {
+        {{ initialData() ? 'Update Contact' : 'Add Contact' }}
+      }
     </button>
   </div>
 </form>

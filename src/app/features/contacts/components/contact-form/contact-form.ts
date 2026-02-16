@@ -15,6 +15,7 @@ import {ValidationMessage} from '@shared/components/validation-message/validatio
 })
 export class ContactForm implements OnInit {
   readonly initialData = input<Contact | null>(null);
+  readonly loading = input(false);
   readonly formSubmitted = output<Omit<Contact, 'id' | 'createdAt' | 'updatedAt'>>();
 
   contactForm!: FormGroup;

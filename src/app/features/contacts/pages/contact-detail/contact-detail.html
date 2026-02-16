@@ -22,7 +22,7 @@
         </div>
         <div class="detail__field">
           <span class="detail__label">Phone</span>
-          <span class="detail__value">{{ c.phone }}</span>
+          <span class="detail__value">{{ c.phone || 'Not provided' }}</span>
         </div>
         @if (c.notes) {
           <div class="detail__field">

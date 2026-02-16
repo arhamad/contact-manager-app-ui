@@ -1,16 +1,13 @@
 import { Routes } from '@angular/router';
 import { authGuard } from '@core/guards/auth.guard';
+import { guestGuard } from '@core/guards/guest.guard';
 
 export const routes: Routes = [
   {
-    path: 'login',
+    path: 'auth',
     loadChildren: () =>
       import('./features/auth/auth.routes').then((m) => m.authRoutes),
-  },
-  {
-    path: 'register',
-    loadComponent: () =>
-      import('./features/auth/pages/register/register').then((m) => m.Register),
+    canActivate: [guestGuard],
   },
   {
     path: 'contacts',

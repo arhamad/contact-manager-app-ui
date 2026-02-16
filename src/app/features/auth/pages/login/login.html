@@ -43,14 +43,16 @@
       </button>
     </form>
 
-    <div class="login__hint">
-      <p class="login__hint-title">Demo Credentials</p>
-      <p><strong>Admin:</strong> admin&#64;example.com / password</p>
-      <p><strong>User:</strong> user&#64;example.com / password</p>
-    </div>
+    @if (showDemoHint) {
+      <div class="login__hint">
+        <p class="login__hint-title">Demo Credentials</p>
+        <p><strong>Admin:</strong> admin&#64;example.com / password</p>
+        <p><strong>User:</strong> user&#64;example.com / password</p>
+      </div>
+    }
 
     <div class="login__footer">
-      <p>Don't have an account? <a routerLink="/register" class="login__link">Sign Up</a></p>
+      <p>Don't have an account? <a routerLink="/auth/register" class="login__link">Sign Up</a></p>
     </div>
   </div>
 </div>

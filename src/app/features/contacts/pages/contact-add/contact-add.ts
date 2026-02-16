@@ -1,4 +1,4 @@
-import {Component, ViewChild} from '@angular/core';
+import {Component, signal, ViewChild} from '@angular/core';
 import {HasUnsavedChanges} from '@core/guards/unsaved-changes.guard';
 import {ContactStateService} from '@state/contact-state.service';
 import {Router} from '@angular/router';
@@ -16,6 +16,9 @@ import {ContactForm} from '@features/contacts/components/contact-form/contact-fo
 export class ContactAdd implements HasUnsavedChanges {
   @ViewChild(ContactForm) formComponent!: ContactForm;
 
+  notification = signal<{ message: string; type: 'error' } | null>(null);
+  saving = signal(false);
+
   constructor(
     private contactState: ContactStateService,
     private router: Router
@@ -26,9 +29,16 @@ export class ContactAdd implements HasUnsavedChanges {
   }
 
   onFormSubmitted(data: Omit<Contact, 'id' | 'createdAt' | 'updatedAt'>): void {
-    this.contactState.addContact(data).subscribe((contact) => {
-      this.formComponent.markAsPristine();
-      this.router.navigate(['/contacts', contact.id]);
+    this.saving.set(true);
+    this.contactState.addContact(data).subscribe({
+      next: (contact) => {
+        this.formComponent.markAsPristine();
+        this.router.navigate(['/contacts', contact.id]);
+      },
+      error: (err) => {
+        this.saving.set(false);
+        this.notification.set({ message: err.message, type: 'error' });
+      },
     });
   }
 }

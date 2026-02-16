@@ -1,4 +1,12 @@
 <div class="page">
   <h1>Add New Contact</h1>
-  <app-contact-form (formSubmitted)="onFormSubmitted($event)" />
+
+  @if (notification(); as n) {
+    <div class="notification notification--{{ n.type }}">{{ n.message }}</div>
+  }
+
+  <app-contact-form
+    [loading]="saving()"
+    (formSubmitted)="onFormSubmitted($event)"
+  />
 </div>

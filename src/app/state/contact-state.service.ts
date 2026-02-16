@@ -10,17 +10,21 @@ export class ContactStateService {
 
   private contactsSignal = signal<Contact[]>([]);
   private loadingSignal = signal(false);
+  private errorSignal = signal<string | null>(null);
 
   readonly contacts = this.contactsSignal.asReadonly();
   readonly loading = this.loadingSignal.asReadonly();
+  readonly error = this.errorSignal.asReadonly();
 
   loadContacts(): void {
     this.loadingSignal.set(true);
+    this.errorSignal.set(null);
 
     this.api.getAll().pipe(
       finalize(() => this.loadingSignal.set(false))
-    ).subscribe((contacts) => {
-      this.contactsSignal.set(contacts);
+    ).subscribe({
+      next: (contacts) => this.contactsSignal.set(contacts),
+      error: (err) => this.errorSignal.set(err.message),
     });
   }
 

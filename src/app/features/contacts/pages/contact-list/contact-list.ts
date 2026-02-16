@@ -19,6 +19,7 @@ import {RouterLink} from '@angular/router';
 export class ContactList implements OnInit {
   readonly contacts = inject(ContactStateService).contacts;
   readonly loading = inject(ContactStateService).loading;
+  readonly error = inject(ContactStateService).error;
 
   showDeleteDialog = signal(false);
   contactToDelete = signal<Contact | null>(null);

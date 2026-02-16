@@ -12,3 +12,16 @@
   padding: v.$space-16;
   color: v.$gray-500;
 }
+
+.notification {
+  padding: v.$space-3 v.$space-4;
+  border-radius: v.$radius-md;
+  margin-bottom: v.$space-4;
+  font-weight: v.$font-weight-medium;
+
+  &--error {
+    background-color: rgba(v.$danger, 0.1);
+    color: v.$danger-dark;
+    border: 1px solid rgba(v.$danger, 0.3);
+  }
+}

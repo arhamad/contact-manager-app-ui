@@ -19,6 +19,19 @@
   font-size: v.$font-size-lg;
 }
 
+.error-state {
+  @include m.flex-center;
+  @include m.flex-column;
+  gap: v.$space-4;
+  padding: v.$space-16;
+  text-align: center;
+  color: v.$danger-dark;
+
+  h2 {
+    color: v.$danger-dark;
+  }
+}
+
 .empty-state {
   @include m.flex-center;
   @include m.flex-column;

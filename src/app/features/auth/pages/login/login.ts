@@ -4,6 +4,7 @@ import {AuthStateService} from '@state/auth-state.service';
 import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {ValidationMessage} from '@shared/components/validation-message/validation-message';
 import {LoginRequest} from '@features/auth/models/login-request.model';
+import {environment} from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-login',
@@ -20,6 +21,7 @@ export class Login {
   loginForm: FormGroup;
   errorMessage = signal<string | null>(null);
   loading = signal(false);
+  showDemoHint = !environment.production;
 
   constructor(
     private fb: FormBuilder,

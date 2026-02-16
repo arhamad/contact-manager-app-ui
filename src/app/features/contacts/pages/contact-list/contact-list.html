@@ -13,6 +13,11 @@
 
 @if (loading()) {
   <div class="loading">Loading contacts...</div>
+} @else if (error(); as errorMsg) {
+  <div class="error-state">
+    <h2>Something went wrong</h2>
+    <p>{{ errorMsg }}</p>
+  </div>
 } @else {
   @if (contacts(); as contacts) {
     @if (contacts.length === 0) {
